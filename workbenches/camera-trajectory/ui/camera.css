@@ -1,0 +1,824 @@
+:root {
+  --camera-accent: var(--wb-accent, #27645b);
+  --camera-stage: #101a20;
+  --camera-gutter: clamp(0.85rem, 1.7vw, 1.35rem);
+  --camera-line: var(--wb-border, #d2dbd9);
+  --camera-muted: var(--wb-muted, #576863);
+}
+.camera-workspace {
+  width: min(100%, 90rem);
+  padding: clamp(0.9rem, 2.2vw, 2rem);
+  --camera-media-height: clamp(15rem, 25vw, 23rem);
+}
+.camera-workspace [hidden],
+.camera-drawer [hidden] {
+  display: none !important;
+}
+.camera-workspace > header {
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+}
+.camera-workspace > header img {
+  width: 2rem;
+  height: 2rem;
+}
+.camera-workspace h1 {
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.camera-toolbar,
+.camera-transport-buttons,
+.camera-view-switch,
+.camera-view-switch > div,
+.camera-mobile-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.camera-toolbar {
+  margin-inline-start: auto;
+}
+.camera-toolbar > button,
+.camera-export > summary {
+  min-height: 2.35rem;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-weight: 600;
+}
+.camera-toolbar .wb-primary::before {
+  content: "＋";
+  margin-inline-end: 0.25rem;
+}
+.camera-card {
+  min-width: 0;
+  border: 1px solid var(--camera-line);
+  border-radius: 0.8rem;
+  background: var(--wb-canvas);
+}
+.camera-workspace h2,
+.camera-drawer h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.camera-caption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+  margin: 1.2rem 0 0.75rem;
+}
+.camera-clip {
+  flex: 1 1 14rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+.camera-clip strong {
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.camera-clip-meta,
+.camera-readout,
+.camera-3d-details,
+.camera-metrics dd {
+  font-variant-numeric: tabular-nums;
+}
+.camera-clip-meta,
+.camera-frame {
+  font-size: 0.78rem;
+  color: var(--camera-muted);
+}
+.camera-status {
+  margin: 0;
+  border-radius: 0.4rem;
+  background: var(--wb-hover);
+  color: var(--wb-fg);
+  padding: 0.22rem 0.55rem;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.camera-status:empty,
+.camera-recovery:empty,
+.camera-export-group:empty,
+.camera-card-body [role="status"]:empty {
+  display: none;
+}
+.camera-status[data-ready="true"] {
+  color: var(--wb-tone-success-fg);
+  background: var(--wb-tone-success-bg);
+}
+.camera-status.error,
+.camera-history-notice.error {
+  color: var(--wb-tone-danger-fg);
+}
+.camera-recovery {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.camera-playback {
+  overflow: hidden;
+}
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 1.5rem);
+}
+.camera-preview-card,
+.camera-path-card {
+  min-width: 0;
+}
+@media (min-width: 851px) {
+  .camera-grid > section {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-content: start;
+  }
+}
+.camera-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  min-height: 3.2rem;
+  padding: 0.55rem var(--camera-gutter);
+}
+.camera-panel-heading h2 {
+  font-size: 0.91rem;
+}
+.camera-player,
+.camera-path-card .camera-plot,
+.camera-path-card > .camera-coordinate-help {
+  height: var(--camera-media-height);
+  background: var(--camera-stage);
+}
+.camera-player,
+.camera-path-card > .camera-coordinate-help {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #c5d5db;
+}
+.camera-player {
+  overflow: hidden;
+}
+.camera-player :is(video, img) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.camera-empty,
+.camera-path-card > .camera-coordinate-help {
+  margin: 0;
+  padding: 1rem;
+}
+.camera-view-switch {
+  flex-wrap: wrap;
+}
+.camera-view-switch > div,
+.camera-mobile-switch {
+  padding: 0.15rem;
+  gap: 0.1rem;
+  border-radius: 0.45rem;
+  background: var(--wb-hover);
+}
+.camera-view-switch button,
+.camera-mobile-switch button {
+  min-height: 1.8rem;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.79rem;
+  color: var(--camera-muted);
+}
+.camera-view-switch button[aria-pressed="true"],
+.camera-mobile-switch button[aria-pressed="true"] {
+  background: var(--wb-canvas);
+  border-color: var(--camera-line);
+  color: var(--wb-fg);
+}
+.camera-mobile-switch {
+  display: none;
+}
+.camera-3d-view {
+  position: relative;
+}
+.camera-plot {
+  display: block;
+  width: 100%;
+  background: var(--camera-stage);
+}
+.camera-curves {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem clamp(0.25rem, 1.4vw, 1rem) 0.45rem;
+  background: var(--camera-stage);
+  color: #e2edf0;
+  border-radius: 0.65rem;
+}
+.camera-curve-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0 0.6rem 0.2rem;
+}
+.camera-curve-heading h3 {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 0;
+}
+.camera-curve-reading {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: #ffd3a0;
+}
+.camera-curve-elevation .camera-curve-reading {
+  color: #87e7d9;
+}
+.camera-curve-chart {
+  display: block;
+  width: 100%;
+  height: 4.75rem;
+  cursor: crosshair;
+}
+.camera-curve-elevation canvas {
+  height: calc(4.75rem + 15px);
+}
+.camera-curve-jumps {
+  margin: 0 0.6rem 0.25rem;
+  color: #c2cfd5;
+}
+.camera-curve-jumps::before {
+  content: "●";
+  margin-inline-end: 0.4em;
+  color: #f5ad6d;
+}
+.camera-3d {
+  touch-action: none;
+  cursor: grab;
+}
+.camera-reset {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  min-height: 1.8rem;
+  font-size: 0.75rem;
+  color: #e4f1f2;
+  background: #17272e;
+  border: 1px solid #45595f;
+  padding: 0.16rem 0.55rem;
+}
+.camera-reset:hover {
+  color: white;
+  background: #253d45;
+}
+.camera-transport {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr) auto;
+  gap: 1rem;
+  padding: 0.8rem var(--camera-gutter);
+  align-items: center;
+  border-top: 1px solid var(--camera-line);
+}
+.camera-transport input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--camera-accent);
+  cursor: pointer;
+}
+.camera-transport-buttons button {
+  min-width: 2.15rem;
+  min-height: 2.15rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 1.25rem;
+}
+.camera-transport-buttons .camera-play {
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 4.5rem;
+}
+.camera-play::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: 0.4rem;
+  border-block: 0.32rem solid transparent;
+  border-inline-start: 0.5rem solid currentColor;
+}
+.camera-play[data-playing="true"]::before {
+  height: 0.65rem;
+  width: 0.47rem;
+  border: 0;
+  border-inline: 0.15rem solid currentColor;
+}
+.camera-readout {
+  display: grid;
+  justify-items: end;
+  line-height: 1.4;
+}
+.camera-time {
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.camera-3d-details {
+  margin: 0;
+  padding: 0.7rem var(--camera-gutter);
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 1rem;
+  background: var(--wb-surface);
+  border-top: 1px solid var(--camera-line);
+}
+.camera-3d-details div + div {
+  border-inline-start: 1px solid var(--camera-line);
+  padding-inline-start: 1rem;
+}
+.camera-3d-details dt,
+.camera-metrics dt {
+  font-size: 0.77rem;
+  color: var(--camera-muted);
+}
+.camera-3d-details dd,
+.camera-metrics dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.camera-inspection {
+  display: grid;
+  margin-top: 0.9rem;
+}
+.camera-disclosure {
+  min-width: 0;
+  border-bottom: 1px solid var(--camera-line);
+}
+.camera-disclosure > summary,
+.camera-environment > summary {
+  padding: 0.75rem 0.15rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.camera-disclosure > summary {
+  font-size: 0.92rem;
+}
+.camera-disclosure > summary::marker {
+  color: var(--camera-muted);
+  font-size: 0.8em;
+}
+.camera-disclosure[open] {
+  padding-bottom: 0.8rem;
+}
+.camera-disclosure > .hint,
+.camera-view-legend {
+  font-size: 0.84rem;
+  margin: 0.4rem 0;
+  color: var(--camera-muted);
+}
+.camera-view-legend summary {
+  cursor: pointer;
+}
+.camera-plot-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0 0 0.55rem;
+  color: var(--camera-muted);
+  font-size: 0.8rem;
+}
+.camera-plot-key span::before {
+  content: "━";
+  margin-right: 0.35rem;
+}
+.camera-plot-key span:last-child::before {
+  content: "┄";
+}
+.camera-metrics {
+  display: grid;
+  margin: 0.85rem 0 0.5rem;
+  gap: 0.7rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+.camera-job-progress {
+  margin: 0 0 0.8rem;
+}
+.camera-progress-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.camera-progress-row progress {
+  flex: 1;
+  min-width: 2rem;
+  accent-color: var(--camera-accent);
+}
+.camera-preview-notice {
+  margin: 0;
+  padding: 0.45rem var(--camera-gutter);
+}
+.camera-new-task {
+  padding: var(--camera-gutter);
+  margin: 1rem 0;
+  background: var(--wb-surface);
+}
+.camera-form {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.5fr) minmax(0, 1.5fr) auto;
+  gap: 0.5rem 0.8rem;
+  align-items: end;
+  margin-top: 0.6rem;
+}
+.camera-form label {
+  grid-row: 1;
+  min-width: 0;
+}
+.camera-form input[type="file"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camera-form > button {
+  grid-row: 1;
+  grid-column: 3;
+}
+.camera-form > .hint {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.camera-export {
+  position: relative;
+}
+.camera-export > summary,
+.camera-history-more summary {
+  list-style: none;
+  cursor: pointer;
+}
+.camera-export summary::-webkit-details-marker,
+.camera-history-more summary::-webkit-details-marker {
+  display: none;
+}
+.camera-export > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--camera-line);
+  border-radius: var(--wb-radius, 6px);
+  line-height: 1.25;
+}
+.camera-export > summary::after {
+  content: "";
+  width: 0.37rem;
+  height: 0.37rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-0.12rem) rotate(45deg);
+}
+.camera-export-menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: 0;
+  z-index: 4;
+  width: min(17rem, calc(100vw - 2rem));
+  padding: 0.45rem;
+  border: 1px solid var(--camera-line);
+  border-radius: 0.65rem;
+  background: var(--wb-canvas, white);
+  box-shadow: 0 0.6rem 2rem #12252022;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+.camera-actions,
+.camera-export-group {
+  display: grid;
+}
+.camera-actions a,
+.camera-actions button {
+  padding: 0.45rem 0.6rem;
+  min-height: 2.2rem;
+  text-align: start;
+  border: 0;
+  background: transparent;
+  color: var(--wb-fg);
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.camera-actions :is(a, button):hover,
+.camera-history-more summary:hover {
+  background: var(--wb-hover);
+}
+.camera-export-group:not(:empty) {
+  border-bottom: 1px solid var(--camera-line);
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.camera-environment {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--camera-line);
+  font-size: 0.82rem;
+  color: var(--camera-muted);
+}
+.camera-environment-checks button {
+  margin: 0.25rem 0.5rem;
+}
+.camera-environment-status {
+  margin-inline-start: 0.75rem;
+  font-weight: 400;
+}
+.camera-card-body ul {
+  padding-left: 1rem;
+  overflow-wrap: anywhere;
+}
+.camera-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(26rem, 95vw);
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--camera-line);
+  background: var(--wb-canvas, white);
+  color: var(--wb-fg);
+}
+.camera-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.camera-drawer::backdrop {
+  background: #0a15184d;
+}
+.camera-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--camera-line);
+}
+.camera-history {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  list-style: none;
+  padding: 0.7rem;
+}
+.camera-history li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--camera-line);
+  padding: 0.3rem 0;
+}
+.camera-history button[aria-pressed] {
+  text-align: start;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem;
+  border: 1px solid transparent;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.camera-history button[aria-pressed="true"] {
+  background: var(--wb-hover);
+  border-inline-start: 3px solid var(--camera-accent);
+}
+.camera-history small,
+.camera-history-notice {
+  color: var(--camera-muted);
+  font-size: 0.78rem;
+}
+.camera-history-notice {
+  margin: 0.6rem 0.9rem 0;
+}
+.camera-history-more {
+  text-align: end;
+}
+.camera-history-more summary {
+  padding: 0.35rem 0.65rem;
+  font-size: 1.1rem;
+}
+.camera-history-delete {
+  color: var(--wb-tone-danger-fg);
+}
+.camera-workspace :focus-visible,
+.camera-drawer :focus-visible {
+  outline: 2px solid var(--camera-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 850px) {
+  .camera-workspace {
+    --camera-media-height: clamp(13rem, 49vw, 23rem);
+  }
+  .camera-grid {
+    display: block;
+  }
+  .camera-mobile-switch {
+    display: flex;
+    width: fit-content;
+    margin: 0.55rem var(--camera-gutter);
+  }
+  .camera-grid[data-active="path"] .camera-preview-card,
+  .camera-grid[data-active="source"] .camera-path-card,
+  .camera-preview-card .camera-panel-heading {
+    display: none;
+  }
+  .camera-path-card .camera-panel-heading {
+    min-height: 0;
+    padding-top: 0;
+  }
+}
+@media (max-width: 540px) {
+  .camera-workspace > header {
+    align-items: center;
+    row-gap: 0.7rem;
+  }
+  .camera-toolbar {
+    width: 100%;
+    margin: 0;
+  }
+  .camera-toolbar .wb-primary {
+    margin-inline-start: auto;
+  }
+  .camera-caption {
+    margin: 0.85rem 0 0.55rem;
+  }
+  .camera-export-menu {
+    left: clamp(-5rem, -16vw, 0rem);
+    right: auto;
+  }
+  .camera-transport {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.3rem 0.55rem;
+  }
+  .camera-transport input[type="range"] {
+    grid-column: 1/-1;
+    grid-row: 1;
+    min-height: 1.8rem;
+  }
+  .camera-3d-details {
+    gap: 0.4rem;
+    grid-template-columns: 1fr 1.3fr 1fr;
+  }
+  .camera-3d-details div + div {
+    padding-inline-start: 0.45rem;
+  }
+  .camera-3d-details dd {
+    font-size: 0.8rem;
+  }
+  .camera-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .camera-form label,
+  .camera-form > button {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}
+.camera-3d:active {
+  cursor: grabbing;
+}
+.camera-3d:focus-visible {
+  outline: 2px solid var(--camera-accent);
+  outline-offset: -3px;
+}
+.camera-evolution {
+  margin: 0;
+  padding: 0.45rem 0 0.65rem;
+}
+.evolution-scroll {
+  /* The original plot uses a black trace on white in both host themes. */
+  --wb-accent: #111827;
+  --wb-fg: #111827;
+  --wb-canvas: #fff;
+  --wb-border: #e0e4eb;
+  --wb-muted: #667085;
+  --wb-tone-info-fg: #0670a8;
+  overflow-x: auto;
+  border: 1px solid var(--wb-border);
+  border-radius: var(--wb-radius);
+  background: var(--wb-canvas);
+}
+.evolution-chart {
+  display: block;
+  min-width: 100%;
+  max-width: none;
+  height: auto;
+  color: var(--wb-muted);
+  font: 12px var(--wb-font, system-ui, sans-serif);
+}
+.evolution-chart text {
+  fill: currentColor;
+}
+.evolution-chart-title {
+  font-weight: 650;
+}
+.evolution-grid {
+  stroke: var(--wb-border);
+}
+.evolution-curve {
+  fill: none;
+  stroke: var(--wb-accent);
+  stroke-width: 2;
+}
+.evolution-marker {
+  fill: var(--wb-accent);
+  stroke: var(--wb-canvas);
+  stroke-width: 2;
+}
+.evolution-point {
+  cursor: pointer;
+}
+.evolution-point:focus {
+  outline: none;
+}
+.evolution-point:focus .evolution-marker,
+.evolution-point:hover .evolution-marker {
+  stroke: var(--wb-fg);
+}
+.evolution-point.rejected .evolution-marker {
+  fill: var(--wb-canvas);
+  stroke: var(--wb-muted);
+}
+.evolution-hit {
+  fill: transparent;
+}
+.evolution-detail {
+  min-height: 3.5rem;
+  white-space: pre-line;
+  color: var(--wb-fg);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.6rem 0.8rem;
+  background: var(--wb-canvas);
+  border-radius: var(--wb-radius);
+}
+
+.evolution-gain {
+  font-weight: 650;
+  color: var(--wb-fg);
+}
+.evolution-split {
+  font-size: 10px;
+}
+.camera-coordinate-help {
+  margin-block: 0.35rem 0.7rem;
+}
+
+.camera-world-check {
+  border-block-start: 1px solid var(--wb-border);
+  margin: 0.6rem 0;
+  padding-block-start: 0.7rem;
+}
+
+.camera-world-check summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+.camera-world-check p,
+.camera-world-check ul {
+  margin-block: 0.35rem;
+}
+
+.camera-world-check dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+}
+
+.camera-world-check dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.camera-world-check strong[data-confidence="low"] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.camera-jumps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+}
+
+.camera-world-path-key[hidden] {
+  display: none;
+}

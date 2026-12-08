@@ -1,0 +1,426 @@
+{
+  "realVideo": {
+    "source": "real-regression-20261204",
+    "scoreFile": "scores/revised/scores.csv",
+    "scoreSha256": "dc6587c83d2d995cc20c1587b3b2958b1262111777b7c1080327c78399572ee1",
+    "clips": [
+      "skate",
+      "parkour",
+      "ice",
+      "bowl",
+      "stairs",
+      "pillar",
+      "forest",
+      "plaza",
+      "swing",
+      "pier"
+    ],
+    "stages": [
+      {
+        "id": "early0-single",
+        "label": "单帧定位基线",
+        "labelEn": "Single-frame baseline",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "early1-mirror",
+        "label": "镜像融合候选",
+        "labelEn": "Mirror fusion trial",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": true
+      },
+      {
+        "id": "early2-torso",
+        "label": "躯干定位",
+        "labelEn": "Torso localization",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "early3-body",
+        "label": "人体回归候选",
+        "labelEn": "Body regression trial",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": true
+      },
+      {
+        "id": "early4-stable",
+        "label": "时序平滑",
+        "labelEn": "Temporal smoothing",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "early5-detail",
+        "label": "局部细节模型",
+        "labelEn": "Local detail model",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "release-0.4.0",
+        "label": "运动线索估朝向",
+        "labelEn": "Motion-based heading",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "release-0.5.0",
+        "label": "腰部倾角校正",
+        "labelEn": "Waist tilt correction",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "release-0.5.1",
+        "label": "遮挡恢复",
+        "labelEn": "Occlusion recovery",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "release-0.6.0",
+        "label": "重现后朝向确认",
+        "labelEn": "Heading after reacquisition",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "bridge-trial",
+        "label": "遮挡双端插值候选",
+        "labelEn": "Occlusion bridge trial",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": true
+      },
+      {
+        "id": "human-start",
+        "label": "人体姿态估朝向",
+        "labelEn": "Pose-based heading",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "baseline",
+        "label": "真实片修复前基线",
+        "labelEn": "Real-video baseline",
+        "missed": [
+          "skate",
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "swing",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "torso-associate",
+        "label": "横穿躯干关联",
+        "labelEn": "Crossing torso association",
+        "missed": [
+          "parkour",
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "crossing",
+        "label": "滑板横穿定位",
+        "labelEn": "Skateboard crossing",
+        "missed": [
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "ice",
+        "label": "转身防跳",
+        "labelEn": "Turn stabilization",
+        "missed": [
+          "ice",
+          "bowl",
+          "stairs",
+          "pillar",
+          "forest",
+          "plaza",
+          "pier"
+        ],
+        "rejected": false
+      },
+      {
+        "id": "column-reconnect",
+        "label": "遮挡后身份重连",
+        "labelEn": "Identity after occlusion",
+        "missed": ["ice", "bowl", "stairs", "forest", "plaza", "pier"],
+        "rejected": false
+      },
+      {
+        "id": "occlusion",
+        "label": "遮挡重连",
+        "labelEn": "Occlusion reassociation",
+        "missed": ["ice", "bowl", "forest", "plaza", "pier"],
+        "rejected": false
+      },
+      {
+        "id": "head",
+        "label": "减少转头干扰",
+        "labelEn": "Head-turn isolation",
+        "missed": ["ice", "bowl", "forest", "plaza"],
+        "rejected": false
+      },
+      {
+        "id": "heading",
+        "label": "朝向模型重训",
+        "labelEn": "Heading model retraining",
+        "missed": ["ice", "bowl", "forest", "plaza"],
+        "rejected": false
+      },
+      {
+        "id": "fusion",
+        "label": "引入地面辅助",
+        "labelEn": "Ground assistance",
+        "missed": ["ice", "bowl", "forest", "plaza"],
+        "rejected": false
+      },
+      {
+        "id": "registered-foreground",
+        "label": "远景人物重定位",
+        "labelEn": "Distant subject recovery",
+        "missed": ["ice", "bowl", "forest", "plaza"],
+        "rejected": false
+      },
+      {
+        "id": "distant",
+        "label": "远景朝向",
+        "labelEn": "Distant heading",
+        "missed": ["ice", "bowl", "plaza"],
+        "rejected": false
+      },
+      {
+        "id": "paired-torso",
+        "label": "双侧躯干跟踪候选",
+        "labelEn": "Paired torso trial",
+        "missed": ["ice", "bowl"],
+        "rejected": false
+      },
+      {
+        "id": "prune-track",
+        "label": "躯干尺度跟踪候选",
+        "labelEn": "Torso scale trial",
+        "missed": ["ice", "bowl"],
+        "rejected": false
+      },
+      {
+        "id": "follow",
+        "label": "跟拍漂移修正",
+        "labelEn": "Follow-shot drift correction",
+        "missed": ["ice", "bowl"],
+        "rejected": false
+      }
+    ]
+  },
+  "ground": {
+    "source": "ground-first-repair-20261207",
+    "scoreFile": "各版本逐片评分.csv",
+    "scoreSha256": "85760787dd6196fbbf382b52b353fb8d1164afad48eaa8dbee537326832b2fe8",
+    "summaryFile": "复测汇总.json",
+    "summarySha256": "8264cef3d5ce3d0c8d3ec2372ec44e65845104dcdd17733a30e9128c15039710",
+    "clips": [
+      "ground-crossing",
+      "ground-dolly",
+      "ground-pivot",
+      "pan-turn",
+      "pan-dolly-turn"
+    ],
+    "stages": [
+      {
+        "version": "0.8.4",
+        "default": {
+          "ate_cm": 30.267383,
+          "rotation_deg": 5.06528
+        },
+        "label": "地面辅助",
+        "labelEn": "Ground-assisted"
+      },
+      {
+        "version": "0.9.25",
+        "default": {
+          "ate_cm": 68.192739,
+          "rotation_deg": 6.994253
+        },
+        "calibrated": {
+          "ate_cm": 67.857201,
+          "rotation_deg": 6.952593
+        },
+        "studioMaxDriftCm": {
+          "cmu-front": 112.98871,
+          "cmu-side": 58.092444
+        },
+        "label": "地面先行",
+        "labelEn": "Ground-first"
+      },
+      {
+        "version": "0.9.26",
+        "default": {
+          "ate_cm": 30.578236,
+          "rotation_deg": 5.11558
+        },
+        "calibrated": {
+          "ate_cm": 30.225786,
+          "rotation_deg": 5.079227
+        },
+        "studioMaxDriftCm": {
+          "cmu-front": 0.0,
+          "cmu-side": 0.0
+        },
+        "label": "接地修正",
+        "labelEn": "Contact repair"
+      }
+    ]
+  }
+}
