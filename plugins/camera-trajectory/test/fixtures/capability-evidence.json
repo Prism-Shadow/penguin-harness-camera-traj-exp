@@ -1,0 +1,80 @@
+{
+  "world": {
+    "kind": "world",
+    "label": "世界系参考系",
+    "commit": "0fde20d",
+    "date": "2026-11-29T00:19:45+08:00",
+    "output": true,
+    "synthetic": true,
+    "confidence_levels": true,
+    "film_comparison": true,
+    "evidence": "docs/world-track-results.md"
+  },
+  "robustness": {
+    "kind": "robustness",
+    "label": "灰白、遮挡与低纹理复核",
+    "date": "2026-11-28T19:54:40+00:00",
+    "evidence": "runs/capability-evidence.json",
+    "gray": {
+      "cohort": "v5 视频 · 灰白组",
+      "total": 684,
+      "missed": 0
+    },
+    "occlusion": {
+      "cohort": "v5 视频 · 完全遮挡",
+      "total": 210,
+      "false_visible": 4
+    },
+    "low_texture": {
+      "cohort": "既有低纹理训练前四段 · 视频",
+      "max_ate_cm": 20,
+      "max_rotation_deg": 10,
+      "clips": [
+        {
+          "clip": "006-low-texture",
+          "frames": 200,
+          "ATE": 11.400965675376007,
+          "RotErr": 2.8276573841328156
+        },
+        {
+          "clip": "016-low-texture",
+          "frames": 138,
+          "ATE": 9.497187391088008,
+          "RotErr": 2.08819962975897
+        },
+        {
+          "clip": "026-low-texture",
+          "frames": 125,
+          "ATE": 9.47507557287083,
+          "RotErr": 2.33986565247459
+        },
+        {
+          "clip": "036-low-texture",
+          "frames": 125,
+          "ATE": 9.380061922451825,
+          "RotErr": 2.3635477547600643
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "kind": "product",
+      "date": "2026-11-27T19:15:46+08:00",
+      "label": "3D 视图",
+      "commit": "31c37e8"
+    },
+    {
+      "kind": "product",
+      "date": "2026-11-28T23:43:47+08:00",
+      "label": "新手引导",
+      "commit": "711c358"
+    },
+    {
+      "kind": "product",
+      "date": "2026-11-29T00:31:31+08:00",
+      "label": "双模式导出",
+      "commit": "3ada2b1"
+    }
+  ]
+}

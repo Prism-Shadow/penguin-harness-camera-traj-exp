@@ -1,0 +1,407 @@
+{
+  "image": "sha256:b55d3642a410279ab6f7c5423f3e1e37c88c3701b1c03ed4d1318da117adc0f4",
+  "scorer_sha256": "1d96e783a76de4606b15f2bbf1b7e67057edf6a0e74b591c2b8384127c7c0256",
+  "clips": {
+    "final-ground-crossing": {
+      "frames": 125,
+      "truth_sha256": "7498f091c8f624cab4d78491c570de0cbcf65997e6af84b82d181ef791899e5b",
+      "intrinsics_sha256": "78145bde117cb42ad73603a2bcc9dfbbbb4d46c1c3d94d234621cf923096cc3e",
+      "source": "ground-pelvis-fusion/final-ground-crossing",
+      "fps": 25,
+      "width": 320,
+      "height": 252
+    },
+    "final-ground-dolly": {
+      "frames": 125,
+      "truth_sha256": "ac3be3816a03f40460ca026d35c5fe79e8622ad743ab22aac35d5776abbb55d0",
+      "intrinsics_sha256": "78145bde117cb42ad73603a2bcc9dfbbbb4d46c1c3d94d234621cf923096cc3e",
+      "source": "ground-pelvis-fusion/final-ground-dolly",
+      "fps": 25,
+      "width": 320,
+      "height": 252
+    },
+    "holdout-01-occlusion": {
+      "frames": 150,
+      "truth_sha256": "6b5d40d4d97549ea10e8f48ccbb9d2862066a4e33c686fe2377b533b902425a0",
+      "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+      "source": "ground-reference-experiment/holdout-01-occlusion",
+      "fps": 25,
+      "width": 320,
+      "height": 180
+    },
+    "holdout-05-turn": {
+      "frames": 150,
+      "truth_sha256": "a55e7bf88f6eda4784858cc22ffe663fb97220895d52a0e9610a9a9b95ca811f",
+      "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+      "source": "ground-reference-experiment/holdout-05-turn",
+      "fps": 25,
+      "width": 320,
+      "height": 180
+    }
+  },
+  "stages": {
+    "baseline": {
+      "snapshot": "4611c70136e31ea61beea146946928fc7d42f05e",
+      "tools_tree": "d10c80e66f47c424cb925dad4b132e392067934f",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 58.329632,
+          "rotation_deg": 7.839405,
+          "rpe_translation_cm": 13.109124,
+          "rpe_rotation_deg": 0.792734,
+          "elapsed_ms": 14504.624
+        },
+        "final-ground-dolly": {
+          "ate_cm": 128.118649,
+          "rotation_deg": 16.960409,
+          "rpe_translation_cm": 34.09921,
+          "rpe_rotation_deg": 1.911352,
+          "elapsed_ms": 13848.492
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.680964,
+          "rotation_deg": 20.709396,
+          "rpe_translation_cm": 51.752289,
+          "rpe_rotation_deg": 4.659703,
+          "elapsed_ms": 6087.574
+        },
+        "holdout-05-turn": {
+          "ate_cm": 15.376033,
+          "rotation_deg": 2.53692,
+          "rpe_translation_cm": 2.811948,
+          "rpe_rotation_deg": 0.268458,
+          "elapsed_ms": 2157.636
+        }
+      }
+    },
+    "crossing": {
+      "snapshot": "7ba4f7c6485c9d406df478c2d1cc11f275f2dc9b",
+      "tools_tree": "a007122f19365c2f161799468d07fbd70ee11455",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 66.627066,
+          "rotation_deg": 6.27034,
+          "rpe_translation_cm": 14.41928,
+          "rpe_rotation_deg": 0.853506,
+          "elapsed_ms": 20147.892
+        },
+        "final-ground-dolly": {
+          "ate_cm": 160.520181,
+          "rotation_deg": 16.005482,
+          "rpe_translation_cm": 42.103102,
+          "rpe_rotation_deg": 2.15095,
+          "elapsed_ms": 18236.762
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.680964,
+          "rotation_deg": 20.709396,
+          "rpe_translation_cm": 51.752289,
+          "rpe_rotation_deg": 4.659703,
+          "elapsed_ms": 4448.199
+        },
+        "holdout-05-turn": {
+          "ate_cm": 15.376033,
+          "rotation_deg": 2.53692,
+          "rpe_translation_cm": 2.811948,
+          "rpe_rotation_deg": 0.268458,
+          "elapsed_ms": 2340.418
+        }
+      }
+    },
+    "ice": {
+      "snapshot": "9e14173dce0ae818be735bd61dbc92cbd9513f90",
+      "tools_tree": "45194dff48d13c489f8fe22e5a3b5c61018a5f40",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 66.627066,
+          "rotation_deg": 6.27034,
+          "rpe_translation_cm": 14.41928,
+          "rpe_rotation_deg": 0.853506,
+          "elapsed_ms": 19564.218
+        },
+        "final-ground-dolly": {
+          "ate_cm": 160.526441,
+          "rotation_deg": 15.966606,
+          "rpe_translation_cm": 42.101961,
+          "rpe_rotation_deg": 2.11329,
+          "elapsed_ms": 18119.773
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.718491,
+          "rotation_deg": 20.623845,
+          "rpe_translation_cm": 51.677646,
+          "rpe_rotation_deg": 4.471808,
+          "elapsed_ms": 4592.637
+        },
+        "holdout-05-turn": {
+          "ate_cm": 15.376033,
+          "rotation_deg": 2.53692,
+          "rpe_translation_cm": 2.811948,
+          "rpe_rotation_deg": 0.268458,
+          "elapsed_ms": 2126.366
+        }
+      }
+    },
+    "occlusion": {
+      "snapshot": "26bd1a8eec9b1d0f215cdd544bbfff18417e326d",
+      "tools_tree": "81730e06b851ca5674811a3987964b8b372c8d48",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 66.627066,
+          "rotation_deg": 6.27034,
+          "rpe_translation_cm": 14.41928,
+          "rpe_rotation_deg": 0.853506,
+          "elapsed_ms": 20054.881
+        },
+        "final-ground-dolly": {
+          "ate_cm": 160.526441,
+          "rotation_deg": 15.966606,
+          "rpe_translation_cm": 42.101961,
+          "rpe_rotation_deg": 2.11329,
+          "elapsed_ms": 18617.762
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.718491,
+          "rotation_deg": 20.623845,
+          "rpe_translation_cm": 51.677646,
+          "rpe_rotation_deg": 4.471808,
+          "elapsed_ms": 4636.958
+        },
+        "holdout-05-turn": {
+          "ate_cm": 15.376033,
+          "rotation_deg": 2.53692,
+          "rpe_translation_cm": 2.811948,
+          "rpe_rotation_deg": 0.268458,
+          "elapsed_ms": 2253.48
+        }
+      }
+    },
+    "head": {
+      "snapshot": "ea24d188033f27926b72b58471ab04c3f5f13dc7",
+      "tools_tree": "43f836a7a45e0962ba5072d1dd520cc9bf6da540",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 66.627066,
+          "rotation_deg": 6.27034,
+          "rpe_translation_cm": 14.41928,
+          "rpe_rotation_deg": 0.853506,
+          "elapsed_ms": 19869.508
+        },
+        "final-ground-dolly": {
+          "ate_cm": 160.526441,
+          "rotation_deg": 15.966606,
+          "rpe_translation_cm": 42.101961,
+          "rpe_rotation_deg": 2.11329,
+          "elapsed_ms": 19201.928
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.718491,
+          "rotation_deg": 20.623845,
+          "rpe_translation_cm": 51.677646,
+          "rpe_rotation_deg": 4.471808,
+          "elapsed_ms": 8938.739
+        },
+        "holdout-05-turn": {
+          "ate_cm": 15.376033,
+          "rotation_deg": 2.53692,
+          "rpe_translation_cm": 2.811948,
+          "rpe_rotation_deg": 0.268458,
+          "elapsed_ms": 2188.491
+        }
+      }
+    },
+    "heading": {
+      "snapshot": "823cd0a7c144b1d37e9a8c8c67bf8e9e5ddd01ad",
+      "tools_tree": "a7174d6edbf0866907f0a1a744b17eda69cfcb12",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 68.67961,
+          "rotation_deg": 6.622618,
+          "rpe_translation_cm": 14.456073,
+          "rpe_rotation_deg": 0.858738,
+          "elapsed_ms": 19408.889
+        },
+        "final-ground-dolly": {
+          "ate_cm": 160.526441,
+          "rotation_deg": 15.966606,
+          "rpe_translation_cm": 42.101961,
+          "rpe_rotation_deg": 2.11329,
+          "elapsed_ms": 19576.923
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.718491,
+          "rotation_deg": 20.623845,
+          "rpe_translation_cm": 51.677646,
+          "rpe_rotation_deg": 4.471808,
+          "elapsed_ms": 8782.722
+        },
+        "holdout-05-turn": {
+          "ate_cm": 14.946666,
+          "rotation_deg": 2.504993,
+          "rpe_translation_cm": 2.766811,
+          "rpe_rotation_deg": 0.257218,
+          "elapsed_ms": 2342.316
+        }
+      }
+    },
+    "fusion": {
+      "snapshot": "ed2ce7a3682ae056d94da403704ca4c17c004341",
+      "tools_tree": "ca1693699bc389d0f9577035a2b6aafc9db14e8d",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 23.698258,
+          "rotation_deg": 4.532146,
+          "rpe_translation_cm": 6.492145,
+          "rpe_rotation_deg": 0.547853,
+          "elapsed_ms": 20575.087
+        },
+        "final-ground-dolly": {
+          "ate_cm": 40.773133,
+          "rotation_deg": 4.947756,
+          "rpe_translation_cm": 17.524823,
+          "rpe_rotation_deg": 1.074146,
+          "elapsed_ms": 20418.021
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.621779,
+          "rotation_deg": 20.504203,
+          "rpe_translation_cm": 51.043223,
+          "rpe_rotation_deg": 4.160721,
+          "elapsed_ms": 9768.25
+        },
+        "holdout-05-turn": {
+          "ate_cm": 14.192419,
+          "rotation_deg": 2.476203,
+          "rpe_translation_cm": 2.294256,
+          "rpe_rotation_deg": 0.22374,
+          "elapsed_ms": 3256.425
+        }
+      }
+    },
+    "distant": {
+      "snapshot": "e94b630dbaa480d41a6042142d91e3d46a79cc9d",
+      "tools_tree": "d6525207e3ed4c1d7b68a67b894ed792457980ab",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 23.698258,
+          "rotation_deg": 4.532146,
+          "rpe_translation_cm": 6.492145,
+          "rpe_rotation_deg": 0.547853,
+          "elapsed_ms": 21106.823
+        },
+        "final-ground-dolly": {
+          "ate_cm": 40.773133,
+          "rotation_deg": 4.947756,
+          "rpe_translation_cm": 17.524823,
+          "rpe_rotation_deg": 1.074146,
+          "elapsed_ms": 19915.374
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.621779,
+          "rotation_deg": 20.504203,
+          "rpe_translation_cm": 51.043223,
+          "rpe_rotation_deg": 4.160721,
+          "elapsed_ms": 10354.38
+        },
+        "holdout-05-turn": {
+          "ate_cm": 14.192419,
+          "rotation_deg": 2.476203,
+          "rpe_translation_cm": 2.294256,
+          "rpe_rotation_deg": 0.22374,
+          "elapsed_ms": 3086.678
+        }
+      }
+    },
+    "follow": {
+      "snapshot": "8d3f29f340faf0f24e6f2a06feadd8ffaf2980ae",
+      "tools_tree": "03d0545a77d80fd81e34fc536cabda50348176c7",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 23.698258,
+          "rotation_deg": 4.532146,
+          "rpe_translation_cm": 6.492145,
+          "rpe_rotation_deg": 0.547853,
+          "elapsed_ms": 22126.347
+        },
+        "final-ground-dolly": {
+          "ate_cm": 40.773133,
+          "rotation_deg": 4.947756,
+          "rpe_translation_cm": 17.524823,
+          "rpe_rotation_deg": 1.074146,
+          "elapsed_ms": 19475.332
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.621779,
+          "rotation_deg": 20.504203,
+          "rpe_translation_cm": 51.043223,
+          "rpe_rotation_deg": 4.160721,
+          "elapsed_ms": 14061.244
+        },
+        "holdout-05-turn": {
+          "ate_cm": 14.192419,
+          "rotation_deg": 2.476203,
+          "rpe_translation_cm": 2.294256,
+          "rpe_rotation_deg": 0.22374,
+          "elapsed_ms": 6902.179
+        }
+      }
+    },
+    "floor": {
+      "snapshot": "fb57dd23b96eadb7607d8915031030430238bd59",
+      "tools_tree": "c6d5b55004e3004f771f042d99a88fd628cf0e5f",
+      "clips": {
+        "final-ground-crossing": {
+          "ate_cm": 67.460396,
+          "rotation_deg": 6.515546,
+          "rpe_translation_cm": 13.406768,
+          "rpe_rotation_deg": 0.747064,
+          "elapsed_ms": 21848.747
+        },
+        "final-ground-dolly": {
+          "ate_cm": 158.620612,
+          "rotation_deg": 15.807333,
+          "rpe_translation_cm": 17.827348,
+          "rpe_rotation_deg": 1.246038,
+          "elapsed_ms": 19394.323
+        },
+        "holdout-01-occlusion": {
+          "ate_cm": 130.718491,
+          "rotation_deg": 20.623845,
+          "rpe_translation_cm": 51.677646,
+          "rpe_rotation_deg": 4.471808,
+          "elapsed_ms": 15496.882
+        },
+        "holdout-05-turn": {
+          "ate_cm": 14.192401,
+          "rotation_deg": 2.476128,
+          "rpe_translation_cm": 2.294257,
+          "rpe_rotation_deg": 0.223441,
+          "elapsed_ms": 8102.324
+        }
+      }
+    }
+  },
+  "protocol": {
+    "kind": "retrospective local regression replay",
+    "evaluation_target": "camera pose relative to the pelvis",
+    "date_utc": "2026-12-04",
+    "platform": "linux/amd64, Intel Xeon CPU @ 2.20 GHz",
+    "inference_inputs": ["PNG sequence", "known intrinsics"],
+    "runtime": "Offline Docker, one pinned logical CPU, no GPU, OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1. One timed execution per clip and stage.",
+    "latency": "Wall time inside the container from solver process launch to completion of JSON output, summed across clips and divided by total frames. Includes both passes for the fixed-ground stage. Excludes container creation and scoring.",
+    "commands": {
+      "baseline_through_follow": [
+        "python pelvis_solver.py --images images --intrinsics intrinsics.json --out pose.json --progress"
+      ],
+      "floor": [
+        "python ground_solver.py --images images --intrinsics intrinsics.json --out ground.json --progress",
+        "python ground_solver.py --images images --intrinsics intrinsics.json --subject-from ground.json --out pose.json --progress"
+      ]
+    },
+    "scorer": "plugins/camera-trajectory/evaluation/score.py",
+    "geometry": "Arithmetic mean across clips per metric. SE(3)-aligned ATE in cm, mean geodesic rotation error in degrees. Composite RPE = mean across clips of hypot(rpe_translation_cm, rpe_rotation_deg).",
+    "score": "100/(ATE+0.001) + 10/(RotErr+0.001) + 10/(RPE+0.001) - ln(latency_ms_per_frame)",
+    "latency_target_ms_exclusive": 20,
+    "provenance": "snapshot and tools_tree identify the archived workbench and its tools in the agent_state Git repositories. Each truth manifest includes the corresponding PNG SHA-256 hashes."
+  }
+}

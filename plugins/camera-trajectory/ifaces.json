@@ -1,0 +1,63 @@
+{
+ "hash": "4845db515d4f29f008ff72773965d43d79ea7c0b21597a6877caf0ce74560230",
+ "ifaces": {
+  "@penguinharness/camera-trajectory#CameraTrajectoryPlugin": {
+   "name": "CameraTrajectoryPlugin",
+   "methods": {},
+   "slots": {}
+  }
+ },
+ "types": {},
+ "modules": {
+  "CameraTrajectoryPlugin": {
+   "name": "CameraTrajectoryPlugin",
+   "kind": "component",
+   "requires": {},
+   "provides": {
+    "CameraTrajectoryPlugin": "@penguinharness/camera-trajectory#CameraTrajectoryPlugin"
+   },
+   "contributes": {
+    "PluginLibraryModule.cards": [
+     {
+      "id": "camera-trajectory.card",
+      "title": "Camera Trajectory",
+      "titleZh": "相机轨迹反求",
+      "shortDescription": "Track a camera in the moving pelvis frame from video or calibrated PNGs and export to Blender.",
+      "shortDescriptionZh": "从视频或标定 PNG 序列反求骨盆系机位，回放并导出 Blender 动画。",
+      "category": "utilities",
+      "icon": "icon.svg",
+      "preinstall": false,
+      "quickStart": {
+       "prompt": "Open Camera Trajectory and show how to submit a video or PNG frames with intrinsics, review the result and export to Blender.",
+       "promptZh": "打开相机轨迹工作台，演示如何提交视频或带内参的 PNG 序列、回放结果并导出 Blender 动画。",
+       "skills": [
+        "camera-trajectory"
+       ]
+      }
+     }
+    ],
+    "PluginLibraryModule.workbenches": [
+     {
+      "id": "camera-trajectory.workbench.camera-trajectory",
+      "name": "camera-trajectory",
+      "path": "workbenches/camera-trajectory"
+     }
+    ],
+    "PluginLibraryModule.skills": [
+     {
+      "id": "camera-trajectory.skill.camera-trajectory",
+      "name": "camera-trajectory",
+      "path": "skills/camera-trajectory"
+     }
+    ]
+   },
+   "children": []
+  }
+ },
+ "plugin": {
+  "modules": [
+   "CameraTrajectoryPlugin"
+  ],
+  "replaces": []
+ }
+}

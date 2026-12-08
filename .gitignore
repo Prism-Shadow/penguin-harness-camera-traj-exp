@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Camera workbench development environments and generated shared files
+.venv/
+__pycache__/
+.ruff_cache/
+/plugins/camera-trajectory/workbenches/camera-trajectory/desk-kit.ts
+/plugins/camera-trajectory/workbenches/camera-trajectory/ui/desk-kit.js
+/plugins/camera-trajectory/workbenches/camera-trajectory/ui/desk-kit.css

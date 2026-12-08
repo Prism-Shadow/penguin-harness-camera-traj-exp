@@ -1,0 +1,709 @@
+{
+  "coordinate_system": "blender_z_up_camera_to_subject_root_quaternion_wxyz",
+  "core": ["pelvis-tilt", "chest-bend", "orbit", "turn"],
+  "rounds": [
+    {
+      "round": 1,
+      "parent": "single",
+      "candidate": "mirror",
+      "selected": "single",
+      "clips": ["pelvis-tilt", "chest-bend", "orbit", "turn"],
+      "hypothesis": "Reflection voting may resolve left/right landmark swaps during rotation.",
+      "averages": {
+        "single": {
+          "raw_rmse_cm": 359.65631489069295,
+          "rotation_deg": 69.85072239330277,
+          "ate_cm": 199.43560957952718,
+          "rpe_translation_cm": 84.12582514971,
+          "rpe_rotation_deg": 6.826631831597184,
+          "input_to_output_ms": 5.435416935477406,
+          "cost": 60.367098849443295
+        },
+        "mirror": {
+          "raw_rmse_cm": 357.62926214566903,
+          "rotation_deg": 67.20310332750563,
+          "ate_cm": 198.39152369761163,
+          "rpe_translation_cm": 97.92855905807794,
+          "rpe_rotation_deg": 7.619901069873994,
+          "input_to_output_ms": 6.058088323567063,
+          "cost": 62.408176384692254
+        }
+      },
+      "fixed_core": {
+        "single": {
+          "raw_rmse_cm": 359.65631489069295,
+          "rotation_deg": 69.85072239330277,
+          "ate_cm": 199.43560957952718,
+          "rpe_translation_cm": 84.12582514971,
+          "rpe_rotation_deg": 6.826631831597184,
+          "input_to_output_ms": 5.435416935477406,
+          "cost": 60.367098849443295
+        },
+        "mirror": {
+          "raw_rmse_cm": 357.62926214566903,
+          "rotation_deg": 67.20310332750563,
+          "ate_cm": 198.39152369761163,
+          "rpe_translation_cm": 97.92855905807794,
+          "rpe_rotation_deg": 7.619901069873994,
+          "input_to_output_ms": 6.058088323567063,
+          "cost": 62.408176384692254
+        }
+      },
+      "round_sha256": "e70f8215718d5e3fc50cbca96107e3fefe89242d5d6bff3aa4c438e327cdf307"
+    },
+    {
+      "round": 2,
+      "parent": "single",
+      "candidate": "torso",
+      "selected": "torso",
+      "clips": [
+        "pelvis-tilt",
+        "chest-bend",
+        "orbit",
+        "turn",
+        "chest-follow",
+        "camera-roll"
+      ],
+      "hypothesis": "Exclude independently moving feet from rigid PnP; test camera roll and chest motion alongside the fixed regression set.",
+      "averages": {
+        "single": {
+          "raw_rmse_cm": 350.1397632928934,
+          "rotation_deg": 65.36646033618739,
+          "ate_cm": 144.83731712068217,
+          "rpe_translation_cm": 58.917283306518264,
+          "rpe_rotation_deg": 4.8572486559729695,
+          "input_to_output_ms": 5.0846822174886865,
+          "cost": 52.69834782333511
+        },
+        "torso": {
+          "raw_rmse_cm": 317.07068885644225,
+          "rotation_deg": 57.660187943654456,
+          "ate_cm": 142.26247264881937,
+          "rpe_translation_cm": 61.80438321961311,
+          "rpe_rotation_deg": 4.490188229071957,
+          "input_to_output_ms": 5.155449053272605,
+          "cost": 48.93120314432021
+        }
+      },
+      "fixed_core": {
+        "single": {
+          "raw_rmse_cm": 359.65631489069295,
+          "rotation_deg": 69.85072239330277,
+          "ate_cm": 199.43560957952718,
+          "rpe_translation_cm": 84.12582514971,
+          "rpe_rotation_deg": 6.826631831597184,
+          "input_to_output_ms": 5.2545170481316745,
+          "cost": 60.367098849443295
+        },
+        "torso": {
+          "raw_rmse_cm": 356.7495855177195,
+          "rotation_deg": 67.67116679776751,
+          "ate_cm": 195.95401912150453,
+          "rpe_translation_cm": 89.02201157190886,
+          "rpe_rotation_deg": 6.306792848451822,
+          "input_to_output_ms": 5.038424191996455,
+          "cost": 60.301201472340864
+        }
+      },
+      "round_sha256": "25dd9edd1fb540ac28e68d50a4bec7955ef352deac8db02ca4730c57cd13f41e"
+    },
+    {
+      "round": 3,
+      "parent": "torso",
+      "candidate": "body",
+      "selected": "torso",
+      "clips": [
+        "pelvis-tilt",
+        "chest-bend",
+        "orbit",
+        "turn",
+        "chest-follow",
+        "camera-roll",
+        "co-motion",
+        "dolly"
+      ],
+      "hypothesis": "Training full pelvis rotation and optical-frame root depth on independent synthetic views should reduce the rigid landmark model errors under independent chest and root motion.",
+      "averages": {
+        "torso": {
+          "raw_rmse_cm": 308.8627391356102,
+          "rotation_deg": 54.52166687421416,
+          "ate_cm": 123.27745599979279,
+          "rpe_translation_cm": 50.02087179044661,
+          "rpe_rotation_deg": 3.7914392736762395,
+          "input_to_output_ms": 3.9406697591766715,
+          "cost": 44.88501336416663
+        },
+        "body": {
+          "raw_rmse_cm": 371.70016899500695,
+          "rotation_deg": 73.24542840374433,
+          "ate_cm": 250.16504710188048,
+          "rpe_translation_cm": 141.86724668611598,
+          "rpe_rotation_deg": 19.138281422567847,
+          "input_to_output_ms": 2.2907121700700372,
+          "cost": 77.7530277290776
+        }
+      },
+      "fixed_core": {
+        "torso": {
+          "raw_rmse_cm": 356.7495855177195,
+          "rotation_deg": 67.67116679776751,
+          "ate_cm": 195.95401912150453,
+          "rpe_translation_cm": 89.02201157190886,
+          "rpe_rotation_deg": 6.306792848451822,
+          "input_to_output_ms": 4.013367780484259,
+          "cost": 60.301201472340864
+        },
+        "body": {
+          "raw_rmse_cm": 348.1285580002981,
+          "rotation_deg": 71.29459952590217,
+          "ate_cm": 251.2043852879907,
+          "rpe_translation_cm": 168.84489838077624,
+          "rpe_rotation_deg": 24.203619521743228,
+          "input_to_output_ms": 2.292865484021604,
+          "cost": 83.00814725871861
+        }
+      },
+      "round_sha256": "47584e22de5864451aeb1f6c771b046f8ac1445c51fcff2466c14fce07cf62cd"
+    },
+    {
+      "round": 4,
+      "parent": "torso",
+      "candidate": "stable",
+      "selected": "stable",
+      "clips": [
+        "pelvis-tilt",
+        "chest-bend",
+        "orbit",
+        "turn",
+        "chest-follow",
+        "camera-roll",
+        "co-motion",
+        "dolly",
+        "occlusion",
+        "low-texture"
+      ],
+      "hypothesis": "Denoise the pelvis ray in camera coordinates separately from quaternion orientation to suppress transient PnP branch flips during occlusion and low texture.",
+      "averages": {
+        "torso": {
+          "raw_rmse_cm": 311.27640452896594,
+          "rotation_deg": 52.39295713870358,
+          "ate_cm": 148.40519267722735,
+          "rpe_translation_cm": 71.39212485224108,
+          "rpe_rotation_deg": 5.686700545581639,
+          "input_to_output_ms": 6.060877901874482,
+          "cost": 49.202131091658245
+        },
+        "stable": {
+          "raw_rmse_cm": 301.5330245718881,
+          "rotation_deg": 50.5642377351552,
+          "ate_cm": 122.54687161977941,
+          "rpe_translation_cm": 9.258542539340626,
+          "rpe_rotation_deg": 1.1356697594927367,
+          "input_to_output_ms": 6.376928941532969,
+          "cost": 34.16166223467851
+        }
+      },
+      "fixed_core": {
+        "torso": {
+          "raw_rmse_cm": 356.7495855177195,
+          "rotation_deg": 67.67116679776751,
+          "ate_cm": 195.95401912150453,
+          "rpe_translation_cm": 89.02201157190886,
+          "rpe_rotation_deg": 6.306792848451822,
+          "input_to_output_ms": 5.854142278432846,
+          "cost": 60.301201472340864
+        },
+        "stable": {
+          "raw_rmse_cm": 351.8873025975949,
+          "rotation_deg": 66.68412996322455,
+          "ate_cm": 170.38200132747204,
+          "rpe_translation_cm": 12.823755390534682,
+          "rpe_rotation_deg": 1.600159095649664,
+          "input_to_output_ms": 6.357867643702775,
+          "cost": 42.92054589427809
+        }
+      },
+      "round_sha256": "1cffed1cd6e5d830fca19f5a55bb6a98df3abb59b9844a4e31d4de414446cd51"
+    },
+    {
+      "round": 5,
+      "parent": "stable",
+      "candidate": "detail",
+      "selected": "detail",
+      "clips": [
+        "pelvis-tilt",
+        "chest-bend",
+        "orbit",
+        "turn",
+        "chest-follow",
+        "camera-roll",
+        "co-motion",
+        "dolly",
+        "occlusion",
+        "low-texture",
+        "spline"
+      ],
+      "hypothesis": "Decouple the training camera from world heading, add an upper-body detail crop and filter camera-space range separately to reduce gray mannequin front/back errors on a new spline path.",
+      "averages": {
+        "stable": {
+          "raw_rmse_cm": 305.818862492815,
+          "rotation_deg": 50.4007429393472,
+          "ate_cm": 132.8726773347767,
+          "rpe_translation_cm": 9.661886159844908,
+          "rpe_rotation_deg": 1.1786272204520918,
+          "input_to_output_ms": 4.321981873701919,
+          "cost": 34.4164437432095
+        },
+        "detail": {
+          "raw_rmse_cm": 178.99811390009802,
+          "rotation_deg": 28.537792305042682,
+          "ate_cm": 133.36775827835115,
+          "rpe_translation_cm": 18.62279836970664,
+          "rpe_rotation_deg": 1.9938746370828881,
+          "input_to_output_ms": 2.7762323744933712,
+          "cost": 22.85168768298809
+        }
+      },
+      "fixed_core": {
+        "stable": {
+          "raw_rmse_cm": 351.8873025975949,
+          "rotation_deg": 66.68412996322455,
+          "ate_cm": 170.38200132747204,
+          "rpe_translation_cm": 12.823755390534682,
+          "rpe_rotation_deg": 1.600159095649664,
+          "input_to_output_ms": 4.299711356405169,
+          "cost": 42.92054589427809
+        },
+        "detail": {
+          "raw_rmse_cm": 214.08941367407007,
+          "rotation_deg": 36.99918255700678,
+          "ate_cm": 154.6529909934536,
+          "rpe_translation_cm": 25.243914212546766,
+          "rpe_rotation_deg": 2.1522802458597945,
+          "input_to_output_ms": 2.677420170046389,
+          "cost": 28.803741127168383
+        }
+      },
+      "round_sha256": "7483fcd9f9c4355d3ec4b64c077843bb9cc7d3ba401a180050b450f601e03f86"
+    }
+  ],
+  "holdout": {
+    "docker_image": "sha256:47cec0467247dd22d79658ff30ab25b34dd5e453a5cf0f11bb3f30d41d8e01a3",
+    "clips": 20,
+    "completed": 20,
+    "expected_frames": 3250,
+    "frames": 3250,
+    "per_clip": [
+      {
+        "clip": "00-orbit",
+        "case": "orbit",
+        "frames": 125,
+        "docker_wall_ms": 18.757482497021556,
+        "truth_sha256": "c2b682cd9bb276f73be8f7aa798591283a6abc047962964942b23371168f9af3",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 367.0566993120938,
+        "ate_cm": 312.6246422051628,
+        "rotation_deg": 69.17675968742239,
+        "rpe_translation_cm": 21.623724040520134,
+        "rpe_rotation_deg": 2.9456176349902914,
+        "input_to_output_ms": 3.6511838790029287,
+        "frame_p95_ms": 3.3768408000469208,
+        "coverage": 1.0
+      },
+      {
+        "clip": "01-occlusion",
+        "case": "occlusion",
+        "frames": 150,
+        "docker_wall_ms": 9.463417565760514,
+        "truth_sha256": "6b5d40d4d97549ea10e8f48ccbb9d2862066a4e33c686fe2377b533b902425a0",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 216.30436513332003,
+        "ate_cm": 157.11370395983909,
+        "rotation_deg": 37.40762682831514,
+        "rpe_translation_cm": 16.478915568325363,
+        "rpe_rotation_deg": 2.8911558775865855,
+        "input_to_output_ms": 2.775078952933351,
+        "frame_p95_ms": 2.955434843897818,
+        "coverage": 1.0
+      },
+      {
+        "clip": "02-low-texture",
+        "case": "low-texture",
+        "frames": 175,
+        "docker_wall_ms": 9.760295942957912,
+        "truth_sha256": "f4a464652e9406c18255d8226d65ad5d1a662c2ad5e9ca1c84b0493ea675235d",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 268.3441594362769,
+        "ate_cm": 208.52177382100595,
+        "rotation_deg": 37.51730998443231,
+        "rpe_translation_cm": 14.852537127627855,
+        "rpe_rotation_deg": 2.0323231869613436,
+        "input_to_output_ms": 3.2318100346518412,
+        "frame_p95_ms": 3.623673762194812,
+        "coverage": 1.0
+      },
+      {
+        "clip": "03-dolly",
+        "case": "dolly",
+        "frames": 200,
+        "docker_wall_ms": 8.320228074444458,
+        "truth_sha256": "f40f37ca16ad3cf43ba5d82efac821bbd180b6ad55934a6b6de28cb62a8c41e8",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 447.4726743477386,
+        "ate_cm": 303.8100097452892,
+        "rotation_deg": 76.70648235132771,
+        "rpe_translation_cm": 30.678606116671066,
+        "rpe_rotation_deg": 3.813789762346699,
+        "input_to_output_ms": 2.7704432245809585,
+        "frame_p95_ms": 3.2947888365015383,
+        "coverage": 1.0
+      },
+      {
+        "clip": "04-spline",
+        "case": "spline",
+        "frames": 125,
+        "docker_wall_ms": 10.780051143839955,
+        "truth_sha256": "be52262590ed2e0de91d7194bd924fe41932a9086e18eda3e3e032889842459d",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 206.15529015215776,
+        "ate_cm": 169.50592527937042,
+        "rotation_deg": 26.071049775614483,
+        "rpe_translation_cm": 17.971468018658932,
+        "rpe_rotation_deg": 2.015641398656895,
+        "input_to_output_ms": 2.870399160310626,
+        "frame_p95_ms": 2.890582801774144,
+        "coverage": 1.0
+      },
+      {
+        "clip": "05-turn",
+        "case": "turn",
+        "frames": 150,
+        "docker_wall_ms": 10.253804558888078,
+        "truth_sha256": "a55e7bf88f6eda4784858cc22ffe663fb97220895d52a0e9610a9a9b95ca811f",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 422.57954127389326,
+        "ate_cm": 252.7474040563709,
+        "rotation_deg": 84.5530770991967,
+        "rpe_translation_cm": 22.23765339036299,
+        "rpe_rotation_deg": 2.3207786156943175,
+        "input_to_output_ms": 3.352130327063302,
+        "frame_p95_ms": 3.5057565197348595,
+        "coverage": 1.0
+      },
+      {
+        "clip": "06-pelvis-tilt",
+        "case": "pelvis-tilt",
+        "frames": 175,
+        "docker_wall_ms": 8.47917144585933,
+        "truth_sha256": "c16c299d4d4febaa88cfb7595565d660c3577fa9ad83cb3baf12f9e1acf4b7f4",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 169.1586433339325,
+        "ate_cm": 130.63488641242282,
+        "rotation_deg": 26.34763219218481,
+        "rpe_translation_cm": 10.134292433571968,
+        "rpe_rotation_deg": 1.3658348093829304,
+        "input_to_output_ms": 2.7296578977257013,
+        "frame_p95_ms": 3.2847169786691657,
+        "coverage": 1.0
+      },
+      {
+        "clip": "07-chest-bend",
+        "case": "chest-bend",
+        "frames": 200,
+        "docker_wall_ms": 8.18766734446399,
+        "truth_sha256": "b7187eb0df65aa55dd6033a98e1bb92a5b3344bef8089d558b9033deba378d30",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 52.045401383390534,
+        "ate_cm": 35.699495099323016,
+        "rotation_deg": 10.526660568475899,
+        "rpe_translation_cm": 1.3237701222489457,
+        "rpe_rotation_deg": 0.20066508886335072,
+        "input_to_output_ms": 2.7401572151575238,
+        "frame_p95_ms": 3.3544705831445754,
+        "coverage": 1.0
+      },
+      {
+        "clip": "08-chest-follow",
+        "case": "chest-follow",
+        "frames": 125,
+        "docker_wall_ms": 10.608922630548477,
+        "truth_sha256": "a4fc88fbeb5313b6590d49a4460cff8d5336f135f36d135a3443f8210106575b",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 90.36369002053033,
+        "ate_cm": 47.2276462989219,
+        "rotation_deg": 16.398363404047807,
+        "rpe_translation_cm": 1.6000689832482862,
+        "rpe_rotation_deg": 0.29451126897492563,
+        "input_to_output_ms": 2.749556688591838,
+        "frame_p95_ms": 3.315344313159585,
+        "coverage": 1.0
+      },
+      {
+        "clip": "09-camera-roll",
+        "case": "camera-roll",
+        "frames": 150,
+        "docker_wall_ms": 10.292002906401953,
+        "truth_sha256": "43657f5f97ba3916f98e013aefdad85041ddf3c3b97a5f23433e1364c46a1294",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 81.45594081598732,
+        "ate_cm": 77.87851572800861,
+        "rotation_deg": 12.98725445761345,
+        "rpe_translation_cm": 5.6337268637950615,
+        "rpe_rotation_deg": 0.7793969410246759,
+        "input_to_output_ms": 3.4040473122149706,
+        "frame_p95_ms": 3.7997116567566986,
+        "coverage": 1.0
+      },
+      {
+        "clip": "10-co-motion",
+        "case": "co-motion",
+        "frames": 175,
+        "docker_wall_ms": 8.477518325671554,
+        "truth_sha256": "2d42cc267753d001e3bd25e37452368e6a4e02419d9d4076b5955b8fa09364b6",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 124.98137537049499,
+        "ate_cm": 85.81015028304024,
+        "rotation_deg": 21.943320960313763,
+        "rpe_translation_cm": 5.689866434032634,
+        "rpe_rotation_deg": 0.7638296625021481,
+        "input_to_output_ms": 2.6555960572191646,
+        "frame_p95_ms": 2.8842644765973082,
+        "coverage": 1.0
+      },
+      {
+        "clip": "11-spline",
+        "case": "spline",
+        "frames": 200,
+        "docker_wall_ms": 8.520421140128747,
+        "truth_sha256": "1a9121f8c7057bccb97d0ba4cdfdccc2730ea40e91bf90f874166e0d4d7d3dae",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 179.2770638505053,
+        "ate_cm": 156.87981481497565,
+        "rotation_deg": 24.226767105519414,
+        "rpe_translation_cm": 15.41390061730069,
+        "rpe_rotation_deg": 1.7663303227584057,
+        "input_to_output_ms": 3.0254868848714978,
+        "frame_p95_ms": 3.709213982801884,
+        "coverage": 1.0
+      },
+      {
+        "clip": "12-low-texture",
+        "case": "low-texture",
+        "frames": 125,
+        "docker_wall_ms": 11.211455054581165,
+        "truth_sha256": "a6b9d5a72c701ac72ea33be5498925ab0340ddc3775723be769d202598acb5b8",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 424.1246491780013,
+        "ate_cm": 257.54846188093256,
+        "rotation_deg": 48.39746903922944,
+        "rpe_translation_cm": 22.052159574974347,
+        "rpe_rotation_deg": 2.348693845753063,
+        "input_to_output_ms": 2.798870151862502,
+        "frame_p95_ms": 2.886711712926626,
+        "coverage": 1.0
+      },
+      {
+        "clip": "13-spline",
+        "case": "spline",
+        "frames": 150,
+        "docker_wall_ms": 9.901727066996196,
+        "truth_sha256": "36238109fa946b5e690d1a1820c4efa87bca690c09e53771bc9a7f2f155ba76d",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 305.56647216282215,
+        "ate_cm": 222.3287429483074,
+        "rotation_deg": 36.806452671805985,
+        "rpe_translation_cm": 42.15994540707308,
+        "rpe_rotation_deg": 3.740631126200091,
+        "input_to_output_ms": 3.1718234547103443,
+        "frame_p95_ms": 3.9358873735181947,
+        "coverage": 1.0
+      },
+      {
+        "clip": "14-dolly",
+        "case": "dolly",
+        "frames": 175,
+        "docker_wall_ms": 9.444944062935454,
+        "truth_sha256": "f889d81c42504c3225cda649024a0d81b657acebb81feb9654dd9720cede40b0",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 130.57368050020702,
+        "ate_cm": 110.25664160228126,
+        "rotation_deg": 22.417890829342745,
+        "rpe_translation_cm": 18.863129542035104,
+        "rpe_rotation_deg": 2.4471377019108895,
+        "input_to_output_ms": 3.0590090568044355,
+        "frame_p95_ms": 3.9275853894650936,
+        "coverage": 1.0
+      },
+      {
+        "clip": "15-orbit",
+        "case": "orbit",
+        "frames": 200,
+        "docker_wall_ms": 7.9504287999589,
+        "truth_sha256": "144bcb169489d22b0d2112dddc2bfd42d47f5825d9fb74962841cb91f38160bc",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 315.3117474624409,
+        "ate_cm": 258.5653690027691,
+        "rotation_deg": 48.87922976210652,
+        "rpe_translation_cm": 34.48518502541311,
+        "rpe_rotation_deg": 3.2643293243933056,
+        "input_to_output_ms": 2.759788994444534,
+        "frame_p95_ms": 3.3561942051164806,
+        "coverage": 1.0
+      },
+      {
+        "clip": "16-spline",
+        "case": "spline",
+        "frames": 125,
+        "docker_wall_ms": 11.132757391780615,
+        "truth_sha256": "f03d5e98d5768f7fdadb45a2bffe6dfa41d91877479ad6b2f57a46d95da72446",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 274.22546043740454,
+        "ate_cm": 256.0380946713587,
+        "rotation_deg": 34.7075450441412,
+        "rpe_translation_cm": 14.855652662487467,
+        "rpe_rotation_deg": 1.966065370819795,
+        "input_to_output_ms": 2.9177797846496105,
+        "frame_p95_ms": 3.366511221975088,
+        "coverage": 1.0
+      },
+      {
+        "clip": "17-occlusion",
+        "case": "occlusion",
+        "frames": 150,
+        "docker_wall_ms": 9.722276753745973,
+        "truth_sha256": "7f29404a2f93b46af29b687e315c169fe7f69eb7b9c7383f1787801e56df7ad4",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 227.1320928771629,
+        "ate_cm": 162.51051139150266,
+        "rotation_deg": 39.49219502505771,
+        "rpe_translation_cm": 20.505106863654106,
+        "rpe_rotation_deg": 3.8380478481250333,
+        "input_to_output_ms": 2.839754900584618,
+        "frame_p95_ms": 3.451780532486736,
+        "coverage": 1.0
+      },
+      {
+        "clip": "18-low-texture",
+        "case": "low-texture",
+        "frames": 175,
+        "docker_wall_ms": 8.81020470389298,
+        "truth_sha256": "3dd94017b63fef02630579386032420ffaa1c9bdabe00a2075241996b788ebdc",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 173.2087766802108,
+        "ate_cm": 142.17108858372768,
+        "rotation_deg": 24.74999986058214,
+        "rpe_translation_cm": 17.428929109189173,
+        "rpe_rotation_deg": 1.9140412964353504,
+        "input_to_output_ms": 3.151457571823682,
+        "frame_p95_ms": 3.7059031194075853,
+        "coverage": 1.0
+      },
+      {
+        "clip": "19-spline",
+        "case": "spline",
+        "frames": 200,
+        "docker_wall_ms": 7.9351891099940985,
+        "truth_sha256": "6049e330bd5f1696ecce4cb9ab80579a0e7b337dbbc9736b83d1e97ecb6315a9",
+        "intrinsics_sha256": "3bf78205e777b16546c3ad4ae194cb0354f8ef6f2b9e85dc0d903d728049b2ee",
+        "raw_rmse_cm": 234.4084909484567,
+        "ate_cm": 222.12165113099317,
+        "rotation_deg": 29.567566330787155,
+        "rpe_translation_cm": 29.85669839039225,
+        "rpe_rotation_deg": 3.0222932924825305,
+        "input_to_output_ms": 2.9076122352853417,
+        "frame_p95_ms": 3.0533800949342544,
+        "coverage": 1.0
+      }
+    ],
+    "clip_means": {
+      "raw_rmse_cm": 235.4873107338514,
+      "rotation_deg": 36.44403264887584,
+      "ate_cm": 178.49972644578017,
+      "rpe_translation_cm": 18.19226681457913,
+      "rpe_rotation_deg": 2.1865557187931315,
+      "input_to_output_ms": 2.9780821892244385,
+      "docker_wall_ms": 9.900498325993595,
+      "coverage": 1.0
+    },
+    "wall_ms_per_frame": {
+      "input_to_output_ms": 2.9662813905339975,
+      "docker_wall_ms": 9.633608721698133
+    }
+  },
+  "ablation": {
+    "temporal": {
+      "raw_rmse_cm": 346.4460750277638,
+      "rotation_deg": 74.07923613003854,
+      "ate_cm": 222.02253505211044,
+      "rpe_translation_cm": 66.05256422676585,
+      "rpe_rotation_deg": 16.350263897804606,
+      "input_to_output_ms": 3.9504570414622626,
+      "cost": 60.67598327268907
+    },
+    "background": {
+      "raw_rmse_cm": 346.4460750277638,
+      "rotation_deg": 74.00655415443119,
+      "ate_cm": 222.02253505211044,
+      "rpe_translation_cm": 66.05250153287126,
+      "rpe_rotation_deg": 16.307618307101084,
+      "input_to_output_ms": 8.361311616065601,
+      "cost": 60.63752821180653
+    }
+  },
+  "geometry": [
+    {
+      "clip": "orbit",
+      "sigma_px": 0,
+      "missing": 0,
+      "frames": 125,
+      "solved": 125,
+      "median_cm": 7.398618198782242e-13,
+      "median_deg": 0.0
+    },
+    {
+      "clip": "orbit",
+      "sigma_px": 1,
+      "missing": 0,
+      "frames": 125,
+      "solved": 125,
+      "median_cm": 19.218061892039202,
+      "median_deg": 3.4870275256388
+    },
+    {
+      "clip": "orbit",
+      "sigma_px": 2,
+      "missing": 2,
+      "frames": 125,
+      "solved": 125,
+      "median_cm": 51.88479351259907,
+      "median_deg": 9.155021000368661
+    },
+    {
+      "clip": "pelvis-tilt",
+      "sigma_px": 0,
+      "missing": 0,
+      "frames": 125,
+      "solved": 125,
+      "median_cm": 9.77690467625966e-11,
+      "median_deg": 0.0
+    },
+    {
+      "clip": "pelvis-tilt",
+      "sigma_px": 1,
+      "missing": 0,
+      "frames": 125,
+      "solved": 125,
+      "median_cm": 38.90140276049196,
+      "median_deg": 7.282584729191616
+    },
+    {
+      "clip": "pelvis-tilt",
+      "sigma_px": 2,
+      "missing": 2,
+      "frames": 125,
+      "solved": 125,
+      "median_cm": 106.86691699128865,
+      "median_deg": 21.043443617113347
+    }
+  ]
+}

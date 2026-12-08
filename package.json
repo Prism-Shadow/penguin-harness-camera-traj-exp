@@ -1,0 +1,22 @@
+{
+  "name": "penguin-harness-camera-traj-exp",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/workbench-desk/build.mjs",
+    "pack:plugin": "node scripts/pack-plugin.mjs --out dist camera-trajectory",
+    "typecheck": "tsc -p tsconfig.workbenches.json && tsc -p tsconfig.tests.json",
+    "test": "vitest run",
+    "test:browser": "node scripts/test-camera-history.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "playwright-core": "1.61.0",
+    "rolldown": "1.2.19",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "camera-trajectory-workbench",
+  "version": "1.0.0",
+  "type": "module",
+  "penguin": {
+    "version": "2026.12.07.3",
+    "appCenter": {
+      "show": true,
+      "title": "Camera Trajectory",
+      "titleZh": "相机轨迹反求",
+      "icon": "ui/icon.svg"
+    },
+    "modules": [
+      {
+        "name": "Workbench",
+        "requires": {
+          "host": {
+            "iface": "@prismshadow/penguin-server#WorkbenchHost",
+            "from": "Host"
+          }
+        },
+        "provides": {
+          "main": "@prismshadow/penguin-server#WorkbenchMain"
+        },
+        "contributes": {
+          "WebModule.sessionTabs": [
+            {
+              "id": "camera-trajectory.main",
+              "key": "main",
+              "title": "Camera Trajectory",
+              "titleZh": "相机轨迹反求",
+              "renderer": {
+                "iframe": {
+                  "src": "ui/index.html"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

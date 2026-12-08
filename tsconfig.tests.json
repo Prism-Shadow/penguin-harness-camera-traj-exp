@@ -1,0 +1,21 @@
+// Resolve test imports the same way Vitest does.
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@prismshadow/penguin-server/plugin": [
+        "./types/penguin-server-plugin.d.ts"
+      ]
+    }
+  },
+  "include": ["plugins/camera-trajectory/test/*.ts"]
+}
