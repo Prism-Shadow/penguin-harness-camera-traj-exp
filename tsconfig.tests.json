@@ -17,5 +17,5 @@
       ]
     }
   },
-  "include": ["plugins/camera-trajectory/test/*.ts"]
+  "include": ["test/*.ts"]
 }

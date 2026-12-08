@@ -72,12 +72,17 @@ export function cameraInstallation(
   const manifest = path.join(root, "active.json");
   const recoveryDir = path.join(packageDir, "runtime-recovery");
   const recoveryManifest = path.join(recoveryDir, "manifest.json");
-  function recoveryInfo(): { parts: number; sha256: string } {
+  function recoveryInfo(): {
+    parts: number;
+    sha256: string;
+    encoding?: "base64";
+  } {
     const info = JSON.parse(readFileSync(recoveryManifest, "utf8"));
     if (
       !Number.isInteger(info.parts) ||
       info.parts < 1 ||
       info.parts > 8 ||
+      (info.encoding !== undefined && info.encoding !== "base64") ||
       !/^[0-9a-f]{64}$/.test(info.sha256)
     )
       throw new Error("Invalid recovery manifest");
@@ -163,13 +168,17 @@ export function cameraInstallation(
       let selected: string;
       if (group === "tools") {
         step("restore");
-        const { parts, sha256 } = recoveryInfo();
+        const { parts, sha256, encoding } = recoveryInfo();
         const chunks = await Promise.all(
           Array.from({ length: parts }, (_, i) =>
             readFile(path.join(recoveryDir, i + ".part")),
           ),
         );
-        const buffer = Buffer.concat(chunks);
+        const archive = Buffer.concat(chunks);
+        const buffer =
+          encoding === "base64"
+            ? Buffer.from(archive.toString("ascii"), "base64")
+            : archive;
         if (createHash("sha256").update(buffer).digest("hex") !== sha256)
           throw new Error("Damaged bundled recovery archive");
         const files: Record<string, string> = JSON.parse(

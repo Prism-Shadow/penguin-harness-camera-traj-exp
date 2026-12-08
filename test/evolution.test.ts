@@ -52,7 +52,7 @@ const history = JSON.parse(
 
 it("matches every evolution number to the parent and candidate scoreboard records", () => {
   const snapshot = readFileSync(local("./fixtures/scoreboard.csv"), "utf8");
-  const workspace = local("../../../../runs/scoreboard.csv");
+  const workspace = local("../../runs/scoreboard.csv");
   if (existsSync(workspace)) {
     expect(readFileSync(workspace, "utf8").replaceAll("\r\n", "\n")).toBe(
       snapshot.replaceAll("\r\n", "\n"),
@@ -159,7 +159,7 @@ it("combines evidenced components in order and explains discarded regressions", 
   const checks = JSON.parse(
     readFileSync(local("./fixtures/capability-evidence.json"), "utf8"),
   );
-  const workspace = local("../../../../runs/capability-evidence.json");
+  const workspace = local("../../runs/capability-evidence.json");
   if (existsSync(workspace))
     expect(JSON.parse(readFileSync(workspace, "utf8"))).toEqual(checks);
   expect(history.weights).toEqual({ A: 45, W: 20, R: 20, E: 15 });

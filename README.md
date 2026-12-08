@@ -1,6 +1,6 @@
 # Camera Trajectory
 
-[简体中文](README.zh.md)
+[简体中文](README.zh.md) · Camera Trajectory feature report (Chinese): [PDF](docs/report/相机轨迹反求功能报告（0.9.26）.pdf) · [Word](docs/report/相机轨迹反求功能报告（0.9.26）.docx?raw=true)
 
 New jobs track the camera in a fixed ground frame from video or PNG sequences on a local CPU. The origin is the first supported camera projected onto the floor. Z points upward.
 
@@ -14,7 +14,15 @@ Open **Evolution history** to see the overall scores for 26 algorithm stages eva
 
 ## Install
 
-Run `npm ci` and `npm run build:desks` from the repository root, then register the package with `penguin plugin install /absolute/path/to/package`. Enable Camera Trajectory in the host plugin library.
+With Node.js 24 and the PenguinHarness CLI, run these commands from the repository root:
+
+```sh
+npm ci
+npm run build
+penguin plugin install ./dist/camera-trajectory
+```
+
+Add Camera Trajectory to your Agent from the plugin library, then open it in the App Center. To build a distributable tarball in `dist/`, run `npm run pack:plugin`.
 
 Version 0.7.12 learns a signed pelvis azimuth from the existing head, hip and foot features. The anatomical solver checks the agreement of successive body observations and applies a stationary-pose constraint when image changes are confined to the head. Sustained occlusion uses the previous sequence decoder. The output records `diagnostics.part_heading_enabled` and per-frame `stationary_root_weight` when a hold is applied.
 

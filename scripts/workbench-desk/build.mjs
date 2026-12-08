@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 
 const shared = new URL("./", import.meta.url);
-const camera = new URL("../../plugins/camera-trajectory/", shared);
+const camera = new URL("../../", shared);
 const workbench = new URL("workbenches/camera-trajectory/", camera);
 for (const file of ["desk-kit.ts", "ui/desk-kit.js", "ui/desk-kit.css"]) {
   await copyFile(
@@ -93,22 +93,41 @@ for (const dir of ["", "weights/"]) {
   }
 }
 const recovery = gzipSync(JSON.stringify(recoveryFiles));
-// Workbench archives allow at most 5 MiB per entry.
+// The plugin library transfers text files and allows 5 MiB per entry.
+const encoded = recovery.toString("base64");
 const recoveryDir = new URL("../runtime-recovery/", cameraTools);
 await rm(recoveryDir, { recursive: true, force: true });
 await mkdir(recoveryDir, { recursive: true });
 const chunkBytes = 4 * 1024 * 1024;
-const parts = Math.ceil(recovery.length / chunkBytes);
+const parts = Math.ceil(encoded.length / chunkBytes);
 for (let i = 0; i < parts; i++) {
   await writeFile(
     new URL(i + ".part", recoveryDir),
-    recovery.subarray(i * chunkBytes, (i + 1) * chunkBytes),
+    encoded.slice(i * chunkBytes, (i + 1) * chunkBytes),
   );
 }
 await writeFile(
   new URL("manifest.json", recoveryDir),
   JSON.stringify({
     parts,
+    encoding: "base64",
     sha256: createHash("sha256").update(recovery).digest("hex"),
   }),
 );
+
+// The CLI uploads the entire selected directory, including files outside npm's "files" list.
+const installDir = new URL("dist/camera-trajectory/", camera);
+await rm(installDir, { recursive: true, force: true });
+await mkdir(installDir, { recursive: true });
+for (const entry of [
+  "package.json",
+  "ifaces.json",
+  "icon.svg",
+  "LICENSE",
+  "skills",
+  "workbenches",
+]) {
+  await cp(new URL(entry, camera), new URL(entry, installDir), {
+    recursive: true,
+  });
+}

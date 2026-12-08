@@ -20,10 +20,7 @@ import { rolldown } from "rolldown";
 const source = process.env.CAMERA_TEST_PACKAGE
   ? join(process.env.CAMERA_TEST_PACKAGE, "workbenches", "camera-trajectory")
   : fileURLToPath(
-      new URL(
-        "../plugins/camera-trajectory/workbenches/camera-trajectory/",
-        import.meta.url,
-      ),
+      new URL("../workbenches/camera-trajectory/", import.meta.url),
     );
 const temp = await mkdtemp(join(tmpdir(), "camera-history-"));
 const entry = join(temp, "entry.mjs");

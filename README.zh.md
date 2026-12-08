@@ -1,6 +1,6 @@
 # 相机轨迹反求
 
-[English](README.md)
+[English](README.md) · 相机轨迹反求功能报告（[阅读 PDF](docs/report/相机轨迹反求功能报告（0.9.26）.pdf) · [下载 Word](docs/report/相机轨迹反求功能报告（0.9.26）.docx?raw=true)）
 
 新任务使用固定地面作为相机参考系，在本地 CPU 上处理视频或PNG 序列。地面原点取首个有效相机中心在地面上的投影，Z 轴向上。人物移动、转身或离开画面都不会重新定义坐标轴。
 
@@ -16,7 +16,15 @@
 
 ## 安装
 
-在仓库根目录运行 `npm ci` 和 `npm run build:desks`，然后执行 `penguin plugin install /absolute/path/to/package` 注册插件，在宿主插件库中启用工作台。
+使用 Node.js 24 和 PenguinHarness CLI，从仓库根目录执行：
+
+```sh
+npm ci
+npm run build
+penguin plugin install ./dist/camera-trajectory
+```
+
+在插件库中将「相机轨迹反求」添加到目标 Agent，再从应用中心打开工作台。需要分发安装包时，运行 `npm run pack:plugin`，生成的 `.tgz` 位于 `dist/`。
 
 在「新建任务」展开「环境自检」，可查看服务实际使用的 Python、NumPy、OpenCV、求解脚本、模型权重、视频解码工具和 Blender。缺项旁可按需安装 Python 3.11 和反求依赖、FFmpeg 和 ffprobe，或 Blender。工作台联网下载到自己的数据目录，验证成功后自动启用，重启后继续使用。随包脚本和权重可从本地恢复包离线修复。安装失败会显示原因，可以重试。平台没有对应安装包时会显示手动配置提示。仅缺视频解码工具时仍可提交 PNG 序列；仅缺 Blender 时仍可反求和下载 JSON。与已验证版本有差异但能通过功能检查的依赖会显示提醒。
 

@@ -16,5 +16,5 @@
       ]
     }
   },
-  "include": ["plugins/camera-trajectory/workbenches/camera-trajectory/*.ts"]
+  "include": ["workbenches/camera-trajectory/*.ts"]
 }
